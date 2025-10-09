@@ -4,7 +4,7 @@ import Mainroutes from "./routes/Mainroutes";
 
 const App = () => {
   return (
-    <div className="text-white w-full max-w-[2000px]">
+    <div className="text-white w-full max-w-[2000px] overflow-x-hidden">
       <Navbar />
       <Mainroutes />
       <Footer />

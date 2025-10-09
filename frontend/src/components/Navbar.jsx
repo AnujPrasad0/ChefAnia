@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { logout, checkAuth } from "../slices/authSlice";
+import { motion } from "motion/react";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,58 +25,162 @@ const Navbar = () => {
     setIsOpen(false);
   };
 
+  const MotionNavLink = motion.create(NavLink);
+
   return (
     <div className="bg-linear-to-r from-[#b14c6c] to-[#66435b] w-full py-4 px-5 flex justify-between items-center lg:px-12 lg:py-8 overflow-x-hidden">
       {/* Logo */}
       <NavLink to="/" className="flex items-center gap-2">
-        <div className="w-8 pb-1.5 sm:w-10 lg:w-14">
+        <motion.div
+          initial={{
+            y: -30,
+            opacity: 0,
+          }}
+          animate={{
+            y: 0,
+            opacity: 1,
+          }}
+          transition={{
+            duration: 0.3,
+            delay: 0.3,
+          }}
+          className="w-8 pb-1.5 sm:w-10 lg:w-14"
+        >
           <img src={chefHat} alt="Logo" />
-        </div>
-        <div className="font-semibold dm-serif text-xl sm:text-3xl lg:text-4xl">
+        </motion.div>
+        <motion.div
+          initial={{
+            y: -30,
+            opacity: 0,
+          }}
+          animate={{
+            y: 0,
+            opacity: 1,
+          }}
+          transition={{
+            duration: 0.3,
+            delay: 0.4,
+          }}
+          className="font-semibold dm-serif text-xl sm:text-3xl lg:text-4xl"
+        >
           ChefAnia
-        </div>
+        </motion.div>
       </NavLink>
 
       {/* Hamburger */}
-      <div className="md:hidden">
+      <motion.div
+        initial={{
+          y: -30,
+          opacity: 0,
+        }}
+        animate={{
+          y: 0,
+          opacity: 1,
+        }}
+        transition={{
+          duration: 0.3,
+          delay: 0.5,
+        }}
+        className="md:hidden"
+      >
         <Menu
           size={28}
           onClick={() => setIsOpen(true)}
           className="cursor-pointer"
         />
-      </div>
+      </motion.div>
 
       {/* Desktop Menu */}
       <div className="roboto hidden gap-10 md:flex items-center justify-between text-xl">
-        <NavLink
+        <MotionNavLink
+          initial={{
+            y: -30,
+            opacity: 0,
+          }}
+          animate={{
+            y: 0,
+            opacity: 1,
+          }}
+          transition={{
+            duration: 0.3,
+            delay: 0.5,
+          }}
           to="/"
           className={(e) => (e.isActive ? "border-b-2 py-1" : "py-1")}
         >
           Home
-        </NavLink>
-        <NavLink
+        </MotionNavLink>
+        <MotionNavLink
+          initial={{
+            y: -30,
+            opacity: 0,
+          }}
+          animate={{
+            y: 0,
+            opacity: 1,
+          }}
+          transition={{
+            duration: 0.3,
+            delay: 0.6,
+          }}
           to="/recipes/generate"
           className={(e) => (e.isActive ? "border-b-2 py-1" : "py-1")}
         >
           Recipes
-        </NavLink>
-        <NavLink
+        </MotionNavLink>
+        <MotionNavLink
+          initial={{
+            y: -30,
+            opacity: 0,
+          }}
+          animate={{
+            y: 0,
+            opacity: 1,
+          }}
+          transition={{
+            duration: 0.3,
+            delay: 0.7,
+          }}
           to="/contact"
           className={(e) => (e.isActive ? "border-b-2 py-1" : "py-1")}
         >
           Contact
-        </NavLink>
+        </MotionNavLink>
 
         {/* ✅ Show logout if token exists */}
         {token ? (
-          <button
+          <motion.button
+            initial={{
+              y: -30,
+              opacity: 0,
+            }}
+            animate={{
+              y: 0,
+              opacity: 1,
+            }}
+            transition={{
+              duration: 0.3,
+              delay: 0.8,
+            }}
             onClick={handleLogout}
             className="px-4 py-2 rounded-xl bg-[#9c6d81] cursor-pointer"
           >
             Log Out
-          </button>
+          </motion.button>
         ) : (
-          <NavLink
+          <MotionNavLink
+            initial={{
+              y: -30,
+              opacity: 0,
+            }}
+            animate={{
+              y: 0,
+              opacity: 1,
+            }}
+            transition={{
+              duration: 0.3,
+              delay: 0.8,
+            }}
             to="/login"
             className={(e) =>
               e.isActive
@@ -84,7 +189,7 @@ const Navbar = () => {
             }
           >
             Log In
-          </NavLink>
+          </MotionNavLink>
         )}
       </div>
 

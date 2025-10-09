@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 import { saveRecipe } from "../slices/recipeSlice";
 import { Loader2 } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { motion } from "motion/react";
 
 const Generate = () => {
   const dispatch = useDispatch();
@@ -44,7 +45,7 @@ const Generate = () => {
       difficulty_level: data.difficulty,
       meal_type: data.meal,
       cooking_time: `${data.hours} hrs, ${data.minutes} mins`,
-      language: data.language,
+      language: data.language || "Hinglish",
     };
     dispatch(setRecipe(content));
 
@@ -71,15 +72,33 @@ const Generate = () => {
     dispatch(saveRecipe({ title, recipe: recipeData }));
   }
 
+  const container = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const item = {
+    hidden: { opacity: 0, x: 100 },
+    show: { opacity: 1, x: 0, transition: { duration: 0.5 } },
+  };
+
   return (
     <div className="flex flex-col items-center gap-10 md:py-5 lg:py-7">
-      <form
+      <motion.form
+        variants={container}
+        initial="hidden"
+        animate="show"
         className="text-[#293a4a] bg-[#293a4a] w-full max-w-2xl flex flex-col items-center p-4 rounded-2xl gap-5 md:gap-10"
         onSubmit={handleSubmit(submitHandler, (err) =>
           toast.error(err.ingredients?.message)
         )}
       >
-        <input
+        <motion.input
+          variants={item}
           className="bg-white rounded-3xl px-5 py-1 md:py-2 text-lg sm:text-2xl w-full outline-[#293a4a]"
           {...register("ingredients", {
             required: "Ingredients cannot be empty",
@@ -87,20 +106,22 @@ const Generate = () => {
           type="text"
           placeholder="chicken, rice...."
         />
-        <input
+        <motion.input
+          variants={item}
           className="bg-white rounded-3xl px-5 py-1 md:py-2 text-lg sm:text-2xl w-full outline-[#293a4a]"
           {...register("cuisine")}
           type="text"
           placeholder="Cuisine Style"
         />
-        <input
+        <motion.input
+          variants={item}
           className="bg-white rounded-3xl px-5 py-1 md:py-2 text-lg sm:text-2xl w-full outline-[#293a4a]"
           {...register("preferences")}
           type="text"
           placeholder="Dietary Preferences"
         />
         <div className="flex w-full gap-5">
-          <div className="relative w-[50%]">
+          <motion.div variants={item} className="relative w-[50%]">
             <select
               className="bg-white w-full rounded-3xl px-5 py-1 md:py-2 text-lg sm:text-2xl appearance-none pr-10 outline-[#293a4a]"
               {...register("difficulty")}
@@ -114,8 +135,8 @@ const Generate = () => {
               size={20}
               className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-600"
             />
-          </div>
-          <div className="relative w-[50%]">
+          </motion.div>
+          <motion.div variants={item} className="relative w-[50%]">
             <select
               className="bg-white w-full rounded-3xl px-5 py-1 md:py-2 text-lg sm:text-2xl appearance-none pr-10 outline-[#293a4a]"
               {...register("meal")}
@@ -131,18 +152,20 @@ const Generate = () => {
               size={20}
               className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-600"
             />
-          </div>
+          </motion.div>
         </div>
         <div className="flex w-full gap-5">
           <div className="flex gap-1 w-[50%]">
-            <input
+            <motion.input
+              variants={item}
               type="number"
               min={0}
               {...register("hours")}
               className="bg-white rounded-l-3xl px-4 py-1 md:py-2 text-lg sm:text-2xl w-1/2 outline-[#293a4a]"
               placeholder="Hrs"
             />
-            <input
+            <motion.input
+              variants={item}
               type="number"
               min={0}
               max={59}
@@ -151,17 +174,21 @@ const Generate = () => {
               placeholder="Mins"
             />
           </div>
-          <input
+          <motion.input
+            variants={item}
             className="bg-white w-[50%] rounded-3xl px-5 py-1 md:py-2 text-lg sm:text-2xl outline-[#293a4a]"
             {...register("language")}
             type="text"
             placeholder="Language"
           />
         </div>
-        <button className="bg-linear-to-r from-[#b14c6c] to-[#66435b] text-white cursor-pointer text-xl md:text-2xl py-2 rounded-3xl border-2 md:border-3 w-full max-w-sm">
+        <motion.button
+          variants={item}
+          className="bg-linear-to-r from-[#b14c6c] to-[#66435b] text-white cursor-pointer text-xl md:text-2xl py-2 rounded-3xl border-2 md:border-3 w-full max-w-sm"
+        >
           Create
-        </button>
-      </form>
+        </motion.button>
+      </motion.form>
       <div
         ref={recipeRef}
         className="text-[#293a4a] bg-[#293a4a] min-h-50 w-full max-w-2xl flex flex-col items-center p-4 rounded-2xl gap-5"
