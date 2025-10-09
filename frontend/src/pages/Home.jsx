@@ -215,23 +215,18 @@ const Home = () => {
           </p>
         </div>
         <div className="grid grid-cols-1 grid-rows-4 justify-items-center px-5 sm:px-10 gap-10 lg:grid-cols-2 lg:grid-rows-2">
-          {images.map(
-            (image, index) => (
-              console.log(index),
-              (
-                <motion.img
-                  key={index}
-                  initial={{ opacity: 0, x: index % 2 == 0 ? -100 : 100 }}
-                  transition={{ duration: 0.5 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ amount: 0.5 }}
-                  className="rounded-3xl border-3 border-[#293a4a] w-full max-w-150 lg:w-[45vw] lg:max-w-150"
-                  src={image}
-                  alt=""
-                />
-              )
-            )
-          )}
+          {images.map((image, index) => (
+            <motion.img
+              key={index}
+              initial={{ opacity: 0, x: index % 2 == 0 ? -100 : 100 }}
+              transition={{ duration: 0.5 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ amount: 0.5 }}
+              className="rounded-3xl border-3 border-[#293a4a] w-full max-w-150 lg:w-[45vw] lg:max-w-150"
+              src={image}
+              alt=""
+            />
+          ))}
         </div>
       </motion.div>
       <WhyChefania />
