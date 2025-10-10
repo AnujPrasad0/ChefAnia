@@ -3,8 +3,6 @@ const generateRecipe = require("../services/ai.service");
 const axios = require("axios");
 
 async function userRecipe(req, res) {
-  // console.log(req.body.content);
-
   const request = req.body.content;
   try {
     const recipe = await generateRecipe(request);
@@ -137,7 +135,6 @@ async function getSearchRecipe(req, res) {
 async function getSearchRecipeDetails(req, res) {
   try {
     const { id } = req.query;
-    console.log(id);
     const response = await axios.get(
       `https://api.spoonacular.com/recipes/${id}/information`,
       {

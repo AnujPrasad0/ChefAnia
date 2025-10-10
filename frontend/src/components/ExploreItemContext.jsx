@@ -2,16 +2,12 @@ import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { Loader2 } from "lucide-react";
 
-
 const ExploreItemContext = () => {
   const { recipe, loading, error } = useSelector(
     (state) => state.exploreRecipeDetails
   );
 
-  console.log(recipe);
-
   const { id } = useParams();
-  console.log(id);
 
   return (
     <div className="flex items-center justify-center p-3 sm:p-5 bg-[#f7ecf0] md:p-10">

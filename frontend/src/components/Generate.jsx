@@ -22,8 +22,7 @@ const Generate = () => {
 
   useEffect(() => {
     if (error) {
-      toast.error(error); // This shows "You have to login first"
-      // console.log(error);
+      toast.error(error);
     }
   }, [error]);
 
@@ -52,8 +51,6 @@ const Generate = () => {
     setTimeout(() => {
       recipeRef.current?.scrollIntoView({ behavior: "smooth" });
     }, 300);
-
-    reset();
   }
 
   async function saveHandler() {
@@ -204,11 +201,6 @@ const Generate = () => {
         </div>
 
         {recipeLoading ? (
-          // <div className="text-white flex flex-col items-center justify-center p-8 gap-5">
-          //   <p className="text-3xl text-center">We are making your recipe</p>
-          //   <img className="w-15" src={loading} alt="" />
-          // </div>
-
           <div className="flex flex-col items-center justify-center gap-6 py-10">
             {/* Animated gradient circle */}
             <div className="relative w-24 h-24">

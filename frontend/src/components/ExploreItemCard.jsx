@@ -11,7 +11,6 @@ const ExploreitemCard = ({ recipe, address }) => {
       <div
         onClick={() => {
           navigate(`/recipes/${address}/${recipe.id}`);
-          console.log(recipe.id);
 
           dispatch(setexploreRecipe(recipe.id));
         }}

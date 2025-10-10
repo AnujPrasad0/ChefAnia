@@ -4,8 +4,6 @@ import axios from "../services/api";
 export const setexploreRecipe = createAsyncThunk(
   "recipe/setexploreRecipe",
   async (id) => {
-    console.log(id);
-
     try {
       const response = await axios.get("/api/recipe/search/details", {
         params: { id },

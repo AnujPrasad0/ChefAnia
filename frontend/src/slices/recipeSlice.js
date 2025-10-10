@@ -103,7 +103,6 @@ const recipeSlice = createSlice({
       })
       .addCase(deleteRecipe.fulfilled, (state, action) => {
         state.loading = false;
-        console.log(action.payload.id);
 
         state.recipes = state.recipes.filter(
           (item) => item._id !== action.payload.id
