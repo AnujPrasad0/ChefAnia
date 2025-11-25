@@ -65,7 +65,7 @@ const Footer = () => {
           Developed by{" "}
           <a
             className="italic font-bold text-[#b14c6c] dm-serif"
-            href="https://anujprasad0.github.io/Portfolio"
+            href="https://my-portfolio-64sh.onrender.com/"
             target="_blank"
           >
             Anuj Prasad
