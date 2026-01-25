@@ -16,7 +16,7 @@ async function generateRecipe(content) {
   } = content;
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-2.5-pro",
       contents: `
         You are Chef Ania, a world-class culinary expert and a helpful AI assistant.
 
