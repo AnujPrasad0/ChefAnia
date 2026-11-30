@@ -1,6 +1,7 @@
 const { GoogleGenAI } = require("@google/genai");
 
 const ai = new GoogleGenAI({});
+const model = process.env.AI_MODEL || "gemini-3.8-flash";
 
 async function generateRecipe(content) {
   console.log(content);
@@ -16,7 +17,7 @@ async function generateRecipe(content) {
   } = content;
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-pro",
+      model: model,
       contents: `
         You are Chef Ania, a world-class culinary expert and a helpful AI assistant.
 
